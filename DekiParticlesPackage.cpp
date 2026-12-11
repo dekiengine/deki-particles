@@ -61,7 +61,7 @@ extern "C"
     /// editor metas and the Particles graph domain. Called at package load via
     /// ::DekiPluginRegisterComponents, and again after any registry clear that
     /// keeps this DLL loaded (plugin-only hot reload).
-    DEKI_PARTICLES_API void DekiParticlesRegisterGraphTypes(void)
+    DEKI_PARTICLES_API void DekiParticlesRegisterGraphTypes()
     {
         RegisterParticleNodeType<ParticleEmitNode>();
         RegisterParticleNodeType<ParticleEmissionNode>();
@@ -75,7 +75,7 @@ extern "C"
         DekiParticlesRegisterEditorGraphDomain();
     }
 
-    DEKI_PARTICLES_API int DekiParticlesEnsureRegistered(void)
+    DEKI_PARTICLES_API int DekiParticlesEnsureRegistered()
     {
         if (s_ParticlesRegistered)
         {
@@ -86,12 +86,12 @@ extern "C"
         return ::DekiParticlesGetAutoComponentCount();
     }
 
-    DEKI_PLUGIN_API const char* DekiPluginGetName(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetName()
     {
         return "Deki Particles Package";
     }
 
-    DEKI_PLUGIN_API const char* DekiPluginGetVersion(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetVersion()
     {
 #ifdef DEKI_PACKAGE_VERSION
         return DEKI_PACKAGE_VERSION;
@@ -100,19 +100,19 @@ extern "C"
 #endif
     }
 
-    DEKI_PLUGIN_API int DekiPluginInit(void)
+    DEKI_PLUGIN_API int DekiPluginInit()
     {
         DekiParticlesInitSystem();
         return 0;
     }
 
-    DEKI_PLUGIN_API void DekiPluginShutdown(void)
+    DEKI_PLUGIN_API void DekiPluginShutdown()
     {
         s_ParticlesRegistered = false;
         ParticleSystem::GetInstance().ClearAll();
     }
 
-    DEKI_PLUGIN_API int DekiPluginGetComponentCount(void)
+    DEKI_PLUGIN_API int DekiPluginGetComponentCount()
     {
         return ::DekiParticlesGetAutoComponentCount();
     }
@@ -122,7 +122,7 @@ extern "C"
         return ::DekiParticlesGetAutoComponentMeta(index);
     }
 
-    DEKI_PLUGIN_API void DekiPluginRegisterComponents(void)
+    DEKI_PLUGIN_API void DekiPluginRegisterComponents()
     {
         DekiParticlesEnsureRegistered();
         // Outside the s_ParticlesRegistered latch on purpose: every hot reload
@@ -131,13 +131,13 @@ extern "C"
         DekiParticlesRegisterGraphTypes();
     }
 
-    DEKI_PLUGIN_API void DekiPluginOnPlayModeStop(void)
+    DEKI_PLUGIN_API void DekiPluginOnPlayModeStop()
     {
         ParticleSystem::GetInstance().ClearAll();
     }
 
     // Package-specific API, named so linked DLLs do not clash.
-    DEKI_PARTICLES_API const char* DekiParticlesGetName(void)
+    DEKI_PARTICLES_API const char* DekiParticlesGetName()
     {
         return "Particles";
     }

@@ -28,6 +28,7 @@
 
 #include <cmath>
 #include <cstdint>
+#include <iterator>
 
 // Editor extensions live in DekiEditor; the package's own types are in DekiParticles.
 using namespace DekiParticles;
@@ -214,7 +215,7 @@ const Sample* UnitSamples(int& count)
         }
         s_Built = true;
     }
-    count = static_cast<int>(sizeof(s_S) / sizeof(s_S[0]));
+    count = static_cast<int>(std::size(s_S));
     return s_S;
 }
 

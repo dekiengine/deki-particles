@@ -44,9 +44,8 @@ public:
         return region == Deki::Memory::Internal || region == Deki::Memory::External;
     }
 
-    void* Allocate(Deki::Memory::Region region, size_t bytes, bool needsDma) override
+    void* Allocate(Deki::Memory::Region region, size_t bytes, [[maybe_unused]] bool needsDma) override
     {
-        (void)needsDma;
         if (!Serves(region) || m_Allowed <= 0)
         {
             return nullptr;
