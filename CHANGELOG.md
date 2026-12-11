@@ -11,6 +11,8 @@ alongside one that has them.
 ## Unreleased
 
 ### Changed
+- Particles snap to whole pixels when the camera's *Pixel Snap* is on
+  (deki-rendering moved Pixel Snap from each object to the camera).
 - Code moved off C idioms, with no change in behaviour: `[[maybe_unused]]` in
   place of `(void)x`, `()` in place of `(void)` in parameter lists,
   `std::size` in place of `sizeof` division.

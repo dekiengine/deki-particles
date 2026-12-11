@@ -474,7 +474,7 @@ void ParticleEmitterComponent::DrawParticles(const Deki::Object* owner, DekiRend
     const float sinR = std::sin(wt.rotation);
     const float ppm = cam.ppm;
     const float toSprite = ppm / SpritePpm(spr);  // screen pixels per sprite pixel at scale 1
-    const bool snap = pixelSnap || cam.snapStep > 0;
+    const bool snap = cam.Snaps();
     const bool dither = (alphaMode == DekiRendering::AlphaMode::OrderedDither);
 
     // A particle wholly outside the target (a strip, often) is skipped before
