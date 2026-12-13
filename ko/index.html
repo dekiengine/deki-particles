@@ -48,7 +48,7 @@ window.addEventListener('load', function () {
 <body>
 <div class="deki-bar">
   <a class="deki-brand" href="https://dekiengine.com/ko/" aria-label="Deki">
-    <!-- The Deki icon and wordmark, as on the site (hugo-dekiengine/layouts/partials/deki-logo.html),
+    <!-- The Deki icon and wordmark, as on the site (deki-web/layouts/partials/deki-logo.html),
          from deki-brand's icon/deki-icon.svg and logo/deki-wordmark-on-dark.svg. It stays still:
          every link here loads a whole page. -->
     <svg class="deki-icon" aria-hidden="true" focusable="false" viewBox="6 4 94 94"><g><path d="M20 16 L44 34 L68 34 L92 16 L92 94 L20 94 Z M14 10 L38 28 L44 34 L20 16 Z M38 28 L62 28 L68 34 L44 34 Z M62 28 L86 10 L92 16 L68 34 Z M92 16 L92 94 L86 88 L86 10 Z M92 94 L20 94 L14 88 L86 88 Z M14 88 L14 10 L20 16 L20 94 Z" fill="#2B85C4" stroke="#2B85C4" stroke-width="6" stroke-linejoin="round"/><path d="M14 10 L38 28 H62 L86 10 V88 H14 Z" fill="#3BC3FF" stroke="#3BC3FF" stroke-width="6" stroke-linejoin="round"/><path d="M26 40 H74 Q78 40 78 44 V72 Q78 76 74 76 H26 Q22 76 22 72 V44 Q22 40 26 40 Z" fill="#0A0B0D"/><path d="M34 48 h8 v16 h-8 Z M58 48 h8 v16 h-8 Z" fill="#3BC3FF" fill-rule="evenodd"/></g></svg>
@@ -84,7 +84,7 @@ window.addEventListener('load', function () {
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">deki-particles<span id="projectnumber">&#160;0.50.1</span>
+   <div id="projectname">deki-particles<span id="projectnumber">&#160;0.60.0</span>
    </div>
    <div id="projectbrief">Deki 패키지 레퍼런스</div>
   </td>
@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 <img src="deki-particles.png" alt=""/>
 </div>
     <p>모듈식 파티클 시스템: 점/원/사각형 방출 형태, 중력, 항력, 초기 속도, 그리고 수명/크기/색상/회전 모디파이어.</p>
-<p>저장소: <a href="https://github.com/dekiengine/deki-particles">github.com/dekiengine/deki-particles</a> · 최신 릴리스: 0.40.0 · 엔진 0.40.0 이상 필요 · 의존: <a href="https://dekiengine.github.io/deki-nodegraph/ko/">deki-nodegraph</a>, <a href="https://dekiengine.github.io/deki-rendering/ko/">deki-rendering</a>, <a href="https://dekiengine.github.io/deki-2d/ko/">deki-2d</a></p>
+<p>저장소: <a href="https://github.com/dekiengine/deki-particles">github.com/dekiengine/deki-particles</a> · 최신 릴리스: 0.60.0 · 엔진 0.40.0 이상 필요 · 의존: <a href="https://dekiengine.github.io/deki-nodegraph/ko/">deki-nodegraph</a>, <a href="https://dekiengine.github.io/deki-rendering/ko/">deki-rendering</a>, <a href="https://dekiengine.github.io/deki-2d/ko/">deki-2d</a></p>
 <p><span class="tt">DekiEditor --packages-add deki-particles &lt;project&gt;</span> 또는 패키지 관리자로 설치합니다. 엔진 자체의 컴포넌트와 C++ API는 <a href="https://dekiengine.github.io/docs/ko/">Deki 문서</a>에 있습니다.</p>
 <p>에디터에는 <b>Particles</b>(으)로 표시됩니다.</p>
 <h1 class="doxsection"><a class="anchor" id="components"></a>
@@ -186,33 +186,28 @@ ParticleEmitterComponent</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">seed</span>  </td><td class="markdownTableBodyNone">int32  </td><td class="markdownTableBodyNone"><span class="tt">0</span>  </td><td class="markdownTableBodyNone">0~2.14748e+09  </td><td class="markdownTableBodyNone">랜덤 시드입니다. 0이면 실행할 때마다 다른 패턴이 나오고, 그 밖의 값은 매번 같은 패턴을 재생하므로 렌더 테스트에서 비교할 수 있습니다.  </td></tr>
 </table>
-<p><a href="https://dekiengine.github.io/docs/ko/engine-core.html#engine-renderercomponent">RendererComponent</a>에서 <span class="tt">sortingOrder</span>, <span class="tt">ignoreClip</span>, <span class="tt">pixelSnap</span>, <span class="tt">alphaMode</span>을(를) 상속합니다.</p>
+<p><a href="https://dekiengine.github.io/docs/ko/engine-core.html#engine-renderercomponent">RendererComponent</a>에서 <span class="tt">sortingOrder</span>, <span class="tt">ignoreClip</span>, <span class="tt">alphaMode</span>을(를) 상속합니다.</p>
 <h1 class="doxsection"><a class="anchor" id="changelog"></a>
 변경 내역</h1>
 <p>변경 내역은 영어로 되어 있습니다.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
-0.40.0</h2>
+0.60.0</h2>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Changed</h2>
+<ul>
+<li>Particles snap to whole pixels when the camera's <em>Pixel Snap</em> is on (deki-rendering moved Pixel Snap from each object to the camera).</li>
+<li>Code moved off C idioms, with no change in behaviour: <span class="tt">[[maybe_unused]]</span> in place of <span class="tt">(void)x</span>, <span class="tt">()</span> in place of <span class="tt">(void)</span> in parameter lists, <span class="tt">std::size</span> in place of <span class="tt">sizeof</span> division.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+0.40.0</h2>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Changed</h2>
 <ul>
 <li><span class="tt">minEngine</span> 0.40.0: built against engine 0.40.0. A build of this package from before does not load and is rebuilt.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
-0.30.0</h2>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
-Changed</h2>
-<ul>
-<li><span class="tt">minEngine</span> 0.30.0: built against engine 0.30.0. A build of this package from before does not load and is rebuilt.</li>
-</ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
-Added</h2>
-<ul>
-<li>Particles carry their sprite's filter (<span class="tt">QuadBlit::Source::filter</span>), so a GPU draws them as the image's Filter says.</li>
-<li>Particles carry their sprite's revision (<span class="tt">QuadBlit::Source::revision</span>), so a GPU drawing the 2D (<span class="tt">deki-gl</span>) uploads the sprite once, and the particle pass says it writes nothing into the frame buffer itself (<span class="tt">RenderPass::WritesBuffer</span>), so it costs nothing extra there.</li>
-</ul>
 <p>이전 릴리스: <a href="https://github.com/dekiengine/deki-particles/blob/master/CHANGELOG.md">CHANGELOG.md</a></p>
 <hr  />
-<p>패키지의 리플렉션 데이터에서 생성했습니다(엔진 0.50.1). 속성 이름은 씬 파일에서 쓰는 키입니다. 이름을 바꿔도 별칭이 유지됩니다(<a href="https://github.com/dekiengine/deki-editor/blob/master/COMPATIBILITY.md">호환성</a>). </p>
+<p>패키지의 리플렉션 데이터에서 생성했습니다(엔진 0.60.0). 속성 이름은 씬 파일에서 쓰는 키입니다. 이름을 바꿔도 별칭이 유지됩니다(<a href="https://github.com/dekiengine/deki-editor/blob/master/COMPATIBILITY.md">호환성</a>). </p>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->
